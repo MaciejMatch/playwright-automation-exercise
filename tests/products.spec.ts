@@ -30,6 +30,8 @@ await page.locator('[data-product-id="1"]').first().click();
 await expect(page.getByText('Your product has been added to cart.')).toBeVisible();
 await page.getByRole('link',{name: 'View Cart'}).click();
 await expect(page.getByRole('link', { name: 'Blue Top' })).toBeVisible();
+await expect(page.locator('.cart_quantity button')).toHaveText('1');
+await expect(page.locator('.cart_price p')).toHaveText('Rs. 500');
 });
 
 
