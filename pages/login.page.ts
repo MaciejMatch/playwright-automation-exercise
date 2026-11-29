@@ -1,0 +1,23 @@
+import { Page, Locator } from '@playwright/test';
+
+export class LoginPage {
+    page: Page;
+    emailInput: Locator;
+    passwordInput: Locator;
+    loginButton: Locator;
+    errorMessage: Locator;
+
+
+    constructor(page: Page) {
+        this.page = page;
+        this.emailInput = page.locator('form[action="/login"] input[type="email"]');
+        this.passwordInput = page.locator('form[action="/login"] input[type="password"]');
+        this.loginButton = page.getByRole('button', {name:'Login'});
+        this.errorMessage = page.getByText('Your email or password is incorrect!');
+    }
+    async login(email: string, password: string) {
+    await this.emailInput.fill(email);
+    await this.passwordInput.fill(password);
+    await this.loginButton.click();
+}
+}

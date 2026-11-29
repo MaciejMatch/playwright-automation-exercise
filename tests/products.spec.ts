@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ProductsPage } from '../pages/product.page';
 test.beforeEach(async ({ page }) => {
 await page.goto('https://automationexercise.com/products')
 });
@@ -12,13 +13,12 @@ await expect(page.locator('.product-image-wrapper').first()).toBeVisible();
 
 
 
-test('Check Blue Top in Products', async({page}) => {
-await page.getByRole('button', {name: 'Consent'}).click();
-await page.getByPlaceholder('Search Product').fill('Blue Top');
-await page.locator('#submit_search').click();
-await expect(page.getByText('Searched Products')).toBeVisible();
-await expect(page.locator('.product-image-wrapper').first().locator('.productinfo p')
-).toHaveText('Blue Top');
+test('Check Blue Top in Products', async ({ page }) => {
+    const productsPage = new ProductsPage(page);
+    await page.getByRole('button', { name: 'Consent' }).click();
+    await productsPage.searchProduct('Blue Top');
+    await expect(productsPage.searchedProductsHeading).toBeVisible();
+    await expect(page.locator('.product-image-wrapper').first().locator('.productinfo p')).toHaveText('Blue Top');
 });
 
 
@@ -36,9 +36,9 @@ await expect(page.locator('.cart_price p')).toHaveText('Rs. 500');
 
 
 test('Search products containing Blue', async ({ page }) => {
+const productsPage = new ProductsPage(page);
 await page.getByRole('button', {name: 'Consent'}).click();
-await page.getByPlaceholder('Search Product').fill('Blue');
-await page.locator('#submit_search').click();
+await productsPage.searchProduct('Blue')
 const productLocators = page.locator('.product-image-wrapper .productinfo p');
 await expect(productLocators.first()).toBeVisible();
 const productNames = await productLocators.allTextContents();
@@ -46,6 +46,3 @@ for (const product of productNames) {
 expect(product.toLowerCase()).toContain('blue');
 }
 });
-
-
-
