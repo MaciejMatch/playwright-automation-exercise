@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ProductsPage } from '../pages/product.page';
+import { ProductsPage } from '../pages/products.page';
 test.beforeEach(async ({ page }) => {
 await page.goto('https://automationexercise.com/products')
 });
@@ -39,9 +39,8 @@ test('Search products containing Blue', async ({ page }) => {
 const productsPage = new ProductsPage(page);
 await page.getByRole('button', {name: 'Consent'}).click();
 await productsPage.searchProduct('Blue')
-const productLocators = page.locator('.product-image-wrapper .productinfo p');
-await expect(productLocators.first()).toBeVisible();
-const productNames = await productLocators.allTextContents();
+await expect(productsPage.productNames.first()).toBeVisible();
+const productNames = await productsPage.getProductNames();
 for (const product of productNames) {
 expect(product.toLowerCase()).toContain('blue');
 }
