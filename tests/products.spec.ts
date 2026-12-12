@@ -45,3 +45,22 @@ for (const product of productNames) {
 expect(product.toLowerCase()).toContain('blue');
 }
 });
+
+
+const productsToSearch = [
+    'Blue Top',
+    'Men Tshirt',
+    'Sleeveless Dress'
+];
+
+for (const product of productsToSearch) {
+    test(`Search for ${product}`, async ({ page }) => {
+        const productsPage = new ProductsPage(page);
+
+        await page.getByRole('button', { name: 'Consent' }).click();
+        await productsPage.searchProduct(product);
+
+        await expect(productsPage.searchedProductsHeading).toBeVisible();
+        await expect(productsPage.productNames.first()).toHaveText(product);
+    });
+}
